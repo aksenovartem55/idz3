@@ -8,6 +8,10 @@ public class Batch {
     private String description;
     private List<PackedProduct> items;
 
+    public Batch(PackedProduct... items) {
+        this("", items);
+    }
+
     public Batch(String description, PackedProduct... items) {
         this.description = description;
         this.items = new ArrayList<>();
