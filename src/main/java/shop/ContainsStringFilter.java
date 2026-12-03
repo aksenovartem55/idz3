@@ -1,4 +1,4 @@
-package shop;
+ package shop;
 
 public class ContainsStringFilter implements Filter {
     private String pattern;
