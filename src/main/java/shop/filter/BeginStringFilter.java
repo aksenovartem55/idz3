@@ -1,4 +1,4 @@
-package shop;
+package shop.filter;
 
 public class BeginStringFilter implements Filter {
     private String pattern;

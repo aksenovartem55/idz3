@@ -1,4 +1,6 @@
-package shop;
+package shop.product;
+
+import shop.filter.Filter;
 
 public class ProductService {
 

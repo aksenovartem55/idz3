@@ -1,4 +1,4 @@
-package shop;
+package shop.filter;
 
 public class EndStringFilter implements Filter {
     private String pattern;

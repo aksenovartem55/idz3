@@ -1,4 +1,4 @@
-package shop;
+package shop.product;
 
 public class WeightProduct extends Product {
 

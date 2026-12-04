@@ -1,4 +1,4 @@
-package shop;
+package shop.product;
 
 import java.util.Objects;
 

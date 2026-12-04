@@ -1,24 +1,24 @@
-package shop;
+package shop.product;
 
 import java.util.Objects;
 
-public class PackedWeightProduct implements PackedProduct {
-    private WeightProduct product;
-    private double mass;
+public class PackedPieceProduct implements PackedProduct {
+    private PieceProduct product;
+    private int count;
     private Pack pack;
 
-    public PackedWeightProduct(WeightProduct product, double mass, Pack pack) {
+    public PackedPieceProduct(PieceProduct product, int count, Pack pack) {
         this.product = product;
-        this.mass = mass;
+        this.count = count;
         this.pack = pack;
     }
 
-    public WeightProduct getProduct() {
+    public PieceProduct getProduct() {
         return product;
     }
 
-    public double getMass() {
-        return mass;
+    public int getCount() {
+        return count;
     }
 
     public Pack getPack() {
@@ -32,31 +32,31 @@ public class PackedWeightProduct implements PackedProduct {
 
     @Override
     public double getNetto() {
-        return mass;
+        return product.getWeight() * count;
     }
 
     @Override
     public double getBrutto() {
-        return mass + pack.getMass();
+        return getNetto() + pack.getMass();
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        PackedWeightProduct that = (PackedWeightProduct) o;
-        return Double.compare(mass, that.mass) == 0
+        PackedPieceProduct that = (PackedPieceProduct) o;
+        return count == that.count
                 && Objects.equals(product, that.product)
                 && Objects.equals(pack, that.pack);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(product, mass, pack);
+        return Objects.hash(product, count, pack);
     }
 
     @Override
     public String toString() {
-        return "PackedWeightProduct{product=" + product + ", mass=" + mass + ", pack=" + pack + "}";
+        return "PackedPieceProduct{product=" + product + ", count=" + count + ", pack=" + pack + "}";
     }
 }
