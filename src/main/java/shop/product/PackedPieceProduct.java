@@ -21,11 +21,6 @@ public class PackedPieceProduct extends PieceProduct implements PackedProduct {
     }
 
     @Override
-    public String getName() {
-        return super.getName();
-    }
-
-    @Override
     public double getNetto() {
         return super.getWeight() * count;
     }
@@ -51,7 +46,10 @@ public class PackedPieceProduct extends PieceProduct implements PackedProduct {
     @Override
     public String toString() {
         return "PackedPieceProduct{" +
-                "count=" + count +
+                "name='" + getName() + '\'' +
+                ", description='" + getDescription() + '\'' +
+                ", weight=" + getWeight() +
+                ", count=" + count +
                 ", pack=" + pack +
                 '}';
     }

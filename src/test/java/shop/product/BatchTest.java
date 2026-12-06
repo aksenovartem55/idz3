@@ -13,7 +13,7 @@ public class BatchTest {
         PackedPieceProduct mars = new PackedPieceProduct(
                 "Марс", "Батончик с нугой", 0.05, 10, new Pack("Коробка", 0.1));
         PackedWeightProduct candies = new PackedWeightProduct(
-                new WeightProduct("Мишка косолапый", "Конфеты на развес"), 2, new Pack("Пакет", 0.1));
+                "Мишка косолапый", "Конфеты на развес", 2, new Pack("Пакет", 0.1));
         Batch batch = new Batch("Сладости для магазина", snickers, mars, candies);
         assertEquals(3.9, batch.getMass(), 0.0001);
     }

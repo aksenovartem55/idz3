@@ -2,19 +2,14 @@ package shop.product;
 
 import java.util.Objects;
 
-public class PackedWeightProduct implements PackedProduct {
-    private WeightProduct product;
+public class PackedWeightProduct extends WeightProduct implements PackedProduct {
     private double mass;
     private Pack pack;
 
-    public PackedWeightProduct(WeightProduct product, double mass, Pack pack) {
-        this.product = product;
+    public PackedWeightProduct(String name, String description, double mass, Pack pack) {
+        super(name, description);
         this.mass = mass;
         this.pack = pack;
-    }
-
-    public WeightProduct getProduct() {
-        return product;
     }
 
     public double getMass() {
@@ -23,11 +18,6 @@ public class PackedWeightProduct implements PackedProduct {
 
     public Pack getPack() {
         return pack;
-    }
-
-    @Override
-    public String getName() {
-        return product.getName();
     }
 
     @Override
@@ -42,21 +32,24 @@ public class PackedWeightProduct implements PackedProduct {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
         PackedWeightProduct that = (PackedWeightProduct) o;
-        return Double.compare(mass, that.mass) == 0
-                && Objects.equals(product, that.product)
-                && Objects.equals(pack, that.pack);
+        return Double.compare(mass, that.mass) == 0 && Objects.equals(pack, that.pack);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(product, mass, pack);
+        return Objects.hash(super.hashCode(), mass, pack);
     }
 
     @Override
     public String toString() {
-        return "PackedWeightProduct{product=" + product + ", mass=" + mass + ", pack=" + pack + "}";
+        return "PackedWeightProduct{" +
+                "name='" + getName() + '\'' +
+                ", description='" + getDescription() + '\'' +
+                ", mass=" + mass +
+                ", pack=" + pack +
+                '}';
     }
 }

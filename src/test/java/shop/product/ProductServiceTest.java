@@ -13,13 +13,13 @@ public class ProductServiceTest {
     private Batch makeBatch() {
         Pack box = new Pack("Коробка", 0.1);
         PackedPieceProduct snickers = new PackedPieceProduct(
-                new PieceProduct("Сникерс", "Батончик с арахисом", 0.05), 10, box);
+                "Сникерс", "Батончик с арахисом", 0.05, 10, box);
         PackedPieceProduct snickersMax = new PackedPieceProduct(
-                new PieceProduct("Сникерс Макс", "Большой батончик", 0.08), 10, box);
+                "Сникерс Макс", "Большой батончик", 0.08, 10, box);
         PackedPieceProduct mars = new PackedPieceProduct(
-                new PieceProduct("Марс", "Батончик с нугой", 0.05), 10, box);
+                "Марс", "Батончик с нугой", 0.05, 10, box);
         PackedPieceProduct twix = new PackedPieceProduct(
-                new PieceProduct("Твикс", "Печенье с карамелью", 0.04), 10, box);
+                "Твикс", "Печенье с карамелью", 0.04, 10, box);
         return new Batch("Шоколадки", snickers, snickersMax, mars, twix);
     }
 
