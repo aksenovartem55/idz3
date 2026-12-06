@@ -2,19 +2,14 @@ package shop.product;
 
 import java.util.Objects;
 
-public class PackedPieceProduct implements PackedProduct {
-    private PieceProduct product;
+public class PackedPieceProduct extends PieceProduct implements PackedProduct {
     private int count;
     private Pack pack;
 
-    public PackedPieceProduct(PieceProduct product, int count, Pack pack) {
-        this.product = product;
+    public PackedPieceProduct(String name, String description, double weight, int count, Pack pack) {
+        super(name, description, weight);
         this.count = count;
         this.pack = pack;
-    }
-
-    public PieceProduct getProduct() {
-        return product;
     }
 
     public int getCount() {
@@ -27,12 +22,12 @@ public class PackedPieceProduct implements PackedProduct {
 
     @Override
     public String getName() {
-        return product.getName();
+        return super.getName();
     }
 
     @Override
     public double getNetto() {
-        return product.getWeight() * count;
+        return super.getWeight() * count;
     }
 
     @Override
@@ -42,21 +37,22 @@ public class PackedPieceProduct implements PackedProduct {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
         PackedPieceProduct that = (PackedPieceProduct) o;
-        return count == that.count
-                && Objects.equals(product, that.product)
-                && Objects.equals(pack, that.pack);
+        return count == that.count && Objects.equals(pack, that.pack);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(product, count, pack);
+        return Objects.hash(super.hashCode(), count, pack);
     }
 
     @Override
     public String toString() {
-        return "PackedPieceProduct{product=" + product + ", count=" + count + ", pack=" + pack + "}";
+        return "PackedPieceProduct{" +
+                "count=" + count +
+                ", pack=" + pack +
+                '}';
     }
 }

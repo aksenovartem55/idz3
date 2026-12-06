@@ -9,9 +9,9 @@ public class BatchTest {
     @Test
     public void testBatchMass() {
         PackedPieceProduct snickers = new PackedPieceProduct(
-                new PieceProduct("Сникерс", "Батончик с арахисом", 0.05), 20, new Pack("Коробка", 0.2));
+                "Сникерс", "Батончик с арахисом", 0.05, 20, new Pack("Коробка", 0.2));
         PackedPieceProduct mars = new PackedPieceProduct(
-                new PieceProduct("Марс", "Батончик с нугой", 0.05), 10, new Pack("Коробка", 0.1));
+                "Марс", "Батончик с нугой", 0.05, 10, new Pack("Коробка", 0.1));
         PackedWeightProduct candies = new PackedWeightProduct(
                 new WeightProduct("Мишка косолапый", "Конфеты на развес"), 2, new Pack("Пакет", 0.1));
         Batch batch = new Batch("Сладости для магазина", snickers, mars, candies);
@@ -21,9 +21,8 @@ public class BatchTest {
     @Test
     public void testBatchWithoutDescription() {
         PackedPieceProduct snickers = new PackedPieceProduct(
-                new PieceProduct("Сникерс", "Батончик с арахисом", 0.05), 20, new Pack("Коробка", 0.2));
-        PackedPieceProduct mars = new PackedPieceProduct(
-                new PieceProduct("Марс", "Батончик с нугой", 0.05), 10, new Pack("Коробка", 0.1));
+                "Сникерс", "Батончик с арахисом", 0.05, 20, new Pack("Коробка", 0.2));
+        PackedPieceProduct mars = new PackedPieceProduct("Марс", "Батончик с нугой", 0.05, 10, new Pack("Коробка", 0.1));
         Batch batch = new Batch(snickers, mars);
         assertEquals(1.8, batch.getMass(), 0.0001);
     }
